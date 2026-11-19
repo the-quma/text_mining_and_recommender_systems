@@ -1,0 +1,102 @@
+[build-system]
+build-backend = "hatchling.build"
+requires = [
+  "hatchling",
+]
+
+[dependency-groups]
+dev = [
+  "pandas-stubs>=3.0.5.260914",
+  "pyright==1.1.408",
+  "pytest-cov~=6.1",
+  "pytest~=9.0",
+  "ruff~=0.15.5",
+  "toml-sort~=0.24.2",
+]
+
+[project]
+dependencies = [
+  "matplotlib>=3.11.2",
+  "numpy>=2.5.5",
+  "pandas>=3.1.1",
+]
+description = "Text mining and recommender systems study project"
+name = "text_mining_and_recommender_systems"
+requires-python = ">=3.12"
+version = "0.0.1"
+
+[tool.hatch.build.targets.wheel]
+packages = [
+  "src/text_mining_and_recommender_systems",
+]
+
+[tool.pyright]
+ignore = [
+  "**/build",
+  ".venv",
+  "venv",
+]
+reportAssertAlwaysTrue = true
+reportImplicitStringConcatenation = true
+reportMatchNotExhaustive = true
+reportMissingParameterType = true
+reportUnnecessaryContains = true
+typeCheckingMode = "basic"
+
+[tool.pytest.ini_options]
+addopts = [
+  "--cov",
+  "--cov-report=html",
+  "--import-mode=importlib",
+]
+
+[tool.ruff]
+exclude = [
+  ".venv",
+  "venv",
+]
+fix = true
+line-length = 100
+
+[tool.ruff.lint]
+# Enabled some features from: https://docs.astral.sh/ruff/rules/
+# If you think a rule doesn't make sense, simply add it to the ignore list.
+ignore = [
+  "E501",
+  "FBT001",
+  "FBT002",
+  "PD010",
+  "PLR0913",
+  "PLR0915",
+  "PLR2004",
+  "SIM102",
+  "SIM117",
+  "SIM118",
+]
+select = [
+  "B",
+  "C4",
+  "DTZ",
+  "E4",
+  "E7",
+  "E9",
+  "F",
+  "FBT",
+  "I",
+  "INT",
+  "PD",
+  "PLR",
+  "PTH",
+  "SIM",
+  "UP",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = [
+  "text_mining_and_recommender_systems",
+]
+
+[tool.tomlsort]
+all = true
+in_place = true
+trailing_comma_inline_array = true
